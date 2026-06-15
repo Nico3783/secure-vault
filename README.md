@@ -81,33 +81,6 @@ ruff format src/ tests/
 bandit -r src/securevault/
 ```
 
-## Project Structure
-
-```
-securevault/
-├── src/securevault/
-│   ├── core/              # Application lifecycle, DI container
-│   ├── auth/              # Master password, session management
-│   ├── crypto/            # Argon2id, XChaCha20, AES-GCM, keys
-│   ├── database/          # SQLite connection, schema, migrations
-│   ├── vault/             # Credential CRUD, import/export, backup
-│   ├── tools/             # Password generator, strength checker, health audit
-│   ├── security/          # Clipboard, memory, monitoring, audit
-│   ├── services/          # Configuration, settings, notifications
-│   ├── config/            # Settings dataclasses
-│   ├── monitoring/        # Health monitoring, crash reporter
-│   ├── ui/                # PyQt6 windows, widgets, dialogs
-│   └── utils/             # Helpers, validators, datetime
-├── tests/
-│   ├── unit/              # Unit tests (crypto, tools, vault)
-│   ├── security/          # Security property tests
-│   ├── integration/       # Integration tests (TBD)
-│   └── performance/       # Performance tests (TBD)
-├── benchmarks/            # Crypto performance benchmarks
-├── docs/                  # Documentation
-└── reports/               # Generated benchmark/test reports
-```
-
 ## Security
 
 - Master passwords are never stored
