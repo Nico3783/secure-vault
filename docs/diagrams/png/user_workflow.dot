@@ -1,0 +1,102 @@
+digraph UserWorkflow {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=9];
+    
+    labelloc="t";
+    label="SecureVault — User Workflow (Swimlane Diagram)";
+    fontsize=16;
+    fontcolor="#333333";
+    
+    // Swimlanes
+    subgraph cluster_user {
+        label="User";
+        style=filled;
+        fillcolor="#e1d5e7";
+        color="#9673a6";
+        fontcolor="#9673a6";
+        node [style=filled, fillcolor="#e1d5e7", color="#9673a6"];
+        
+        u_start [label="Open App", shape=oval];
+        u_pw [label="Enter Master\nPassword", shape=box, style="rounded,filled"];
+        u_choice [label="New or\nExisting?", shape=diamond, fillcolor="#fff2cc", color="#d6b656"];
+        u_new [label="Confirm\nPassword", shape=box, style="rounded,filled"];
+        u_unlock [label="Click\nUnlock", shape=box, style="rounded,filled"];
+        u_add [label="Add\nCredential", shape=box, style="rounded,filled"];
+        u_search [label="Search/\nSelect", shape=box, style="rounded,filled"];
+        u_copy [label="Copy\nPassword", shape=box, style="rounded,filled"];
+        u_end [label="Exit App", shape=oval];
+    }
+    
+    subgraph cluster_app {
+        label="Application (PyQt6)";
+        style=filled;
+        fillcolor="#d5e8d4";
+        color="#82b366";
+        fontcolor="#82b366";
+        node [style=filled, fillcolor="#d5e8d4", color="#82b366"];
+        
+        a_validate [label="Validate\nInput", shape=box, style="rounded,filled"];
+        a_session [label="Start\nSession", shape=box, style="rounded,filled"];
+        a_generate [label="Generate\nPassword", shape=box, style="rounded,filled"];
+        a_form [label="Show\nForm", shape=box, style="rounded,filled"];
+    }
+    
+    subgraph cluster_crypto {
+        label="Cryptographic Layer";
+        style=filled;
+        fillcolor="#f8cecc";
+        color="#b85450";
+        fontcolor="#b85450";
+        node [style=filled, fillcolor="#f8cecc", color="#b85450"];
+        
+        c_hash [label="Argon2id\nHash Password", shape=box, style="rounded,filled"];
+        c_verify [label="Argon2id\nVerify Hash", shape=box, style="rounded,filled"];
+        c_encrypt [label="XChaCha20\nEncrypt", shape=box, style="rounded,filled"];
+        c_decrypt [label="XChaCha20\nDecrypt", shape=box, style="rounded,filled"];
+        c_dek [label="Derive DEK\nfrom Master PW", shape=box, style="rounded,filled"];
+    }
+    
+    subgraph cluster_db {
+        label="Database";
+        style=filled;
+        fillcolor="#fff2cc";
+        color="#d6b656";
+        fontcolor="#d6b656";
+        node [style=filled, fillcolor="#fff2cc", color="#d6b656"];
+        
+        d_store [label="Store Hash\n+ Salt", shape=box, style="rounded,filled"];
+        d_read [label="Read Stored\nHash", shape=box, style="rounded,filled"];
+        d_save [label="Save Ciphertext\nto vault.db", shape=box, style="rounded,filled"];
+        d_fetch [label="Read Ciphertext\nfrom vault.db", shape=box, style="rounded,filled"];
+    }
+    
+    // Flow
+    u_start -> u_pw;
+    u_pw -> a_validate;
+    a_validate -> u_choice;
+    
+    u_choice -> u_new [label="New User"];
+    u_new -> c_hash;
+    c_hash -> d_store;
+    d_store -> a_session;
+    
+    u_choice -> u_unlock [label="Existing"];
+    u_unlock -> c_verify;
+    c_verify -> d_read;
+    d_read -> a_session [label="verified"];
+    
+    a_session -> u_add;
+    u_add -> a_form;
+    a_form -> a_generate;
+    a_generate -> c_encrypt;
+    c_encrypt -> d_save;
+    d_save -> u_add [label="saved"];
+    
+    u_add -> u_search;
+    u_search -> d_fetch;
+    d_fetch -> c_decrypt;
+    c_decrypt -> u_copy;
+    u_copy -> u_end;
+}

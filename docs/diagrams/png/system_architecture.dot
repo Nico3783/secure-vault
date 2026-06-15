@@ -1,0 +1,122 @@
+digraph SystemArchitecture {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=9];
+    
+    // Title
+    labelloc="t";
+    label="SecureVault — System Architecture (4-Layer Model)";
+    fontsize=16;
+    fontcolor="#333333";
+    
+    // UI Layer
+    subgraph cluster_ui {
+        label="UI Layer (PyQt6)";
+        style=filled;
+        fillcolor="#e1d5e7";
+        color="#9673a6";
+        fontcolor="#9673a6";
+        
+        login [label="LoginWindow"];
+        dashboard [label="DashboardWindow"];
+        settings [label="SettingsWindow"];
+        dialogs [label="Add/Edit/Generator\nDialogs"];
+        widgets [label="SecurityStatusBar\nSearchBar\nCredentialTable\nPasswordMeter"];
+    }
+    
+    // Application Services
+    subgraph cluster_services {
+        label="Application Services";
+        style=filled;
+        fillcolor="#fff2cc";
+        color="#d6b656";
+        fontcolor="#d6b656";
+        
+        master_svc [label="MasterPasswordService"];
+        cred_svc [label="CredentialService"];
+        session_svc [label="SessionService"];
+        settings_svc [label="SettingsService"];
+        config_svc [label="ConfigurationService"];
+        category_svc [label="CategoryService"];
+    }
+    
+    // Cryptography Layer
+    subgraph cluster_crypto {
+        label="Security & Cryptography Layer";
+        style=filled;
+        fillcolor="#f8cecc";
+        color="#b85450";
+        fontcolor="#b85450";
+        
+        xchacha [label="XChaCha20-Poly1305\nService"];
+        argon2 [label="Argon2id KDF\nService"];
+        csprng [label="CSPRNG\n(secrets)"];
+    }
+    
+    // Database Layer
+    subgraph cluster_db {
+        label="Database Layer";
+        style=filled;
+        fillcolor="#d5e8d4";
+        color="#82b366";
+        fontcolor="#82b366";
+        
+        schema [label="Schema Manager\n(create_tables)"];
+        conn [label="DatabaseManager\n(connection, execute_*)"];
+        cred_repo [label="CredentialRepository"];
+        cat_repo [label="CategoryRepository"];
+        config_repo [label="ConfigurationRepository"];
+    }
+    
+    // External Libraries
+    subgraph cluster_ext {
+        label="External Libraries";
+        style=filled;
+        fillcolor="#f9f9f9";
+        color="#999999";
+        fontcolor="#666666";
+        
+        pyqt6 [label="PyQt6"];
+        argon2_lib [label="argon2-cffi"];
+        crypto_lib [label="cryptography"];
+        pynacl [label="PyNaCl"];
+        zxcvbn [label="zxcvbn"];
+        sqlite [label="sqlite3 (stdlib)"];
+    }
+    
+    // Data stores
+    vault_db [label="vault.db\n(SQLite)", shape=cylinder, style=filled, fillcolor="#fff2cc", color="#d6b656"];
+    
+    // Connections: UI -> Services
+    login -> master_svc;
+    login -> session_svc;
+    dashboard -> cred_svc;
+    settings -> settings_svc;
+    settings -> config_svc;
+    
+    // Connections: Services -> Crypto
+    master_svc -> argon2;
+    cred_svc -> xchacha;
+    cred_svc -> csprng;
+    settings_svc -> config_svc;
+    
+    // Connections: Services -> DB
+    cred_svc -> cred_repo;
+    category_svc -> cat_repo;
+    config_svc -> config_repo;
+    
+    // Connections: DB layer
+    cred_repo -> conn;
+    cat_repo -> conn;
+    config_repo -> conn;
+    conn -> schema;
+    schema -> vault_db;
+    
+    // Connections: External libs
+    xchacha -> crypto_lib;
+    argon2 -> argon2_lib;
+    csprng -> pynacl;
+    login -> pyqt6;
+    settings -> pyqt6;
+}

@@ -1,0 +1,128 @@
+digraph DeploymentDiagram {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=9];
+    
+    labelloc="t";
+    label="SecureVault — Deployment Diagram";
+    fontsize=16;
+    fontcolor="#333333";
+    
+    // User's Machine
+    subgraph cluster_machine {
+        label="User's Machine (Linux/macOS/Windows)";
+        style="filled,bold";
+        fillcolor="#f9f9f9";
+        color="#999999";
+        fontcolor="#666666";
+        fontsize=13;
+        
+        // Python Runtime
+        subgraph cluster_runtime {
+            label="Python 3.13+ Runtime";
+            style=filled;
+            fillcolor="#d5e8d4";
+            color="#82b366";
+            fontcolor="#82b366";
+            
+            subgraph cluster_app {
+                label="SecureVault Application";
+                style="filled,bold";
+                fillcolor="#d5e8d4";
+                color="#82b366";
+                fontcolor="#82b366";
+                fontsize=12;
+                
+                // UI Layer
+                subgraph cluster_ui {
+                    label="UI Layer";
+                    style=filled;
+                    fillcolor="#e1d5e7";
+                    color="#9673a6";
+                    fontcolor="#9673a6";
+                    
+                    ui [label="PyQt6 GUI\n(Login / Dashboard\nSettings / Dialogs)"];
+                }
+                
+                // Services Layer
+                subgraph cluster_svc {
+                    label="Services Layer";
+                    style=filled;
+                    fillcolor="#fff2cc";
+                    color="#d6b656";
+                    fontcolor="#d6b656";
+                    
+                    svc [label="MasterPasswordService\nCredentialService\nSessionService\nSettingsService\nCategoryService"];
+                }
+                
+                // Crypto Layer
+                subgraph cluster_crypto {
+                    label="Cryptography Layer";
+                    style=filled;
+                    fillcolor="#f8cecc";
+                    color="#b85450";
+                    fontcolor="#b85450";
+                    
+                    crypto [label="XChaCha20-Poly1305\nArgon2id KDF\nCSPRNG"];
+                }
+                
+                // DB Layer
+                subgraph cluster_db {
+                    label="Database Layer";
+                    style=filled;
+                    fillcolor="#fff2cc";
+                    color="#d6b656";
+                    fontcolor="#d6b656";
+                    
+                    db [label="SchemaManager\nDatabaseManager\nCredentialRepository\nCategoryRepository\nConfigurationRepository"];
+                }
+            }
+            
+            // External Libraries
+            subgraph cluster_ext {
+                label="External Libraries";
+                style=filled;
+                fillcolor="#f9f9f9";
+                color="#999999";
+                fontcolor="#666666";
+                
+                ext [label="argon2-cffi\ncryptography\nPyNaCl\nzxcvbn\nsqlite3"];
+            }
+        }
+        
+        // File System
+        subgraph cluster_fs {
+            label="File System";
+            style=filled;
+            fillcolor="#fff2cc";
+            color="#d6b656";
+            fontcolor="#d6b656";
+            
+            fs_db [label="~/.securevault/data/vault.db", shape=cylinder];
+            fs_log [label="~/.securevault/logs/securevault.log", shape=cylinder];
+            fs_backup [label="~/.securevault/backups/", shape=cylinder];
+        }
+    }
+    
+    // Connections
+    ui -> svc [style=bold];
+    svc -> crypto [style=bold];
+    svc -> db [style=bold];
+    crypto -> ext [style=dashed];
+    db -> fs_db [style=bold, label="read/write"];
+    svc -> fs_backup [style=dashed, label="backup/restore"];
+    
+    // In-Memory annotation
+    subgraph cluster_memory {
+        label="In-Memory (Never Persisted)";
+        style="filled,dashed";
+        fillcolor="#f8cecc";
+        color="#b85450";
+        fontcolor="#b85450";
+        
+        dek [label="DEK (32 bytes)\nMaster Password (plaintext)\nSession Token", shape=box, style="rounded,dashed,filled", fillcolor="#f8cecc", color="#b85450"];
+    }
+    
+    crypto -> dek [style=dashed, color="#b85450", label="derived key"];
+}

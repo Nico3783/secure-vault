@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="System Architecture" id="arch1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title1" value="SecureVault — System Architecture" style="text;html=1;fontSize=20;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="400" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- UI Layer -->
+        <mxCell id="ui_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="80" width="1000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_label" value="UI LAYER  (PyQt6)" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="85" width="200" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="login" value="LoginWindow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="130" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard" value="DashboardWindow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="290" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="add_cred" value="AddCredential&#xa;Dialog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="450" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pw_gen" value="PasswordGenerator&#xa;Dialog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="610" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="settings_ui" value="SettingsWindow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="770" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="health_rpt" value="HealthReport&#xa;Dialog" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="930" y="120" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Application Services Layer -->
+        <mxCell id="svc_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="260" width="1000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="svc_label" value="APPLICATION SERVICES" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="265" width="250" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="master_pwd" value="MasterPassword&#xa;Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="130" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="session" value="Session&#xa;Manager" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="290" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="config_svc" value="Configuration&#xa;Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="450" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="settings_svc" value="Settings&#xa;Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="610" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pw_svc" value="Password&#xa;Generator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="770" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="health_svc" value="Health&#xa;Audit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="930" y="300" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Security &amp; Crypto Layer -->
+        <mxCell id="sec_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="440" width="1000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="sec_label" value="SECURITY &amp; CRYPTOGRAPHY LAYER" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="445" width="350" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="xchacha" value="XChaCha20&#xa;Poly1305&#xa;Service" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="130" y="480" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="argon2" value="Argon2id&#xa;Key Derivation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="310" y="480" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="csprng" value="CSPRNG&#xa;Generator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="490" y="480" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="salt_gen" value="Salt&#xa;Generator" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="670" y="480" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="str_checker" value="Strength&#xa;Checker&#xa;(zxcvbn)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="850" y="480" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Database Layer -->
+        <mxCell id="db_box" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="100" y="620" width="1000" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="db_label" value="DATABASE LAYER  (SQLite)" style="text;html=1;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="110" y="625" width="300" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db_conn" value="DatabaseManager&#xa;Connection Pool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="130" y="660" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="db_schema" value="Schema&#xa;Migration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="320" y="660" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="cred_repo" value="Credential&#xa;Repository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="490" y="660" width="140" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="master_repo" value="MasterPassword&#xa;Repository" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="660" y="660" width="160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="vault_db" value="vault.db&#xa;(~/.securevault/data/)" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#d6b656;boundedLbl=1;backgroundOutline=1;size=15;" vertex="1" parent="1">
+          <mxGeometry x="870" y="660" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows UI → Services -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="login" target="master_pwd" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="dashboard" target="config_svc" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="add_cred" target="pw_svc" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6c8ebf;" edge="1" source="settings_ui" target="settings_svc" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows Services → Crypto -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;" edge="1" source="master_pwd" target="argon2" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#82b366;" edge="1" source="pw_svc" target="csprng" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Arrows Crypto → DB -->
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;" edge="1" source="argon2" target="db_conn" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#b85450;" edge="1" source="xchacha" target="cred_repo" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Layer Labels -->
+        <mxCell id="arrow_ui_svc" value="" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="230" as="sourcePoint" />
+            <mxPoint x="600" y="255" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_svc_sec" value="" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="410" as="sourcePoint" />
+            <mxPoint x="600" y="435" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="arrow_sec_db" value="" style="endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;dashed=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="600" y="590" as="sourcePoint" />
+            <mxPoint x="600" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

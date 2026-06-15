@@ -1,0 +1,74 @@
+digraph CryptographicArchitecture {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11, shape=box, style="rounded,filled"];
+    edge [fontname="Helvetica", fontsize=9];
+    
+    labelloc="t";
+    label="SecureVault — Cryptographic Architecture";
+    fontsize=16;
+    fontcolor="#333333";
+    
+    // User Input
+    master_pw [label="Master Password\n(plaintext)", fillcolor="#e1d5e7", color="#9673a6"];
+    
+    // Salt
+    salt [label="Salt (16 bytes)\nCSPRNG-generated", fillcolor="#d5e8d4", color="#82b366"];
+    
+    // Argon2id
+    argon2 [label="Argon2id KDF\nm=64MB, t=3, p=2\n32-byte output", fillcolor="#f8cecc", color="#b85450"];
+    
+    // DEK
+    dek [label="DEK (Data Encryption Key)\n32 bytes — IN MEMORY ONLY\nNever written to disk", fillcolor="#e1d5e7", color="#9673a6", penwidth=2];
+    
+    // CSPRNG for nonce
+    nonce_gen [label="CSPRNG\nGenerate Nonce\n(24 bytes)", fillcolor="#d5e8d4", color="#82b366"];
+    
+    // Plaintext
+    plaintext [label="Plaintext\n(Password / Notes)", fillcolor="#fff2cc", color="#d6b656"];
+    
+    // XChaCha20-Poly1305
+    xchacha [label="XChaCha20-Poly1305\nAuthenticated Encryption\n(nonce + DEK + plaintext)", fillcolor="#f8cecc", color="#b85450", penwidth=2];
+    
+    // Ciphertext
+    ciphertext [label="Ciphertext\n(nonce || ciphertext || tag)", fillcolor="#fff2cc", color="#d6b656"];
+    
+    // Storage
+    storage [label="SQLite vault.db\ncredentials table\n(password_encrypted, notes_encrypted)", shape=cylinder, fillcolor="#fff2cc", color="#d6b656"];
+    
+    // Decryption path
+    decrypt [label="XChaCha20-Poly1305\nAuthenticated Decryption", fillcolor="#f8cecc", color="#b85450"];
+    
+    // Secure clear
+    clear [label="Secure Clear\nDEK zeroized from memory", fillcolor="#e1d5e7", color="#9673a6", style="rounded,dashed"];
+    
+    // Flow
+    master_pw -> argon2;
+    salt -> argon2;
+    argon2 -> dek;
+    dek -> xchacha;
+    nonce_gen -> xchacha;
+    plaintext -> xchacha;
+    xchacha -> ciphertext;
+    ciphertext -> storage;
+    
+    // Decryption
+    storage -> decrypt [label="read ciphertext"];
+    dek -> decrypt [label="DEK (memory)"];
+    nonce_gen -> decrypt [label="nonce"];
+    decrypt -> plaintext [label="decrypted"];
+    decrypt -> clear [style=dashed, color="#9673a6"];
+    
+    // Legend
+    subgraph cluster_legend {
+        label="Security Properties";
+        style=filled;
+        fillcolor="#f9f9f9";
+        color="#999999";
+        
+        legend1 [label="Argon2id: Memory-hard KDF\nResists GPU/ASIC attacks", shape=plaintext];
+        legend2 [label="XChaCha20: 256-bit key\n24-byte nonce (unique per credential)", shape=plaintext];
+        legend3 [label="Poly1305: MAC tag\nDetects any tampering", shape=plaintext];
+        legend4 [label="DEK: In-memory only\nNever persisted to disk", shape=plaintext];
+    }
+}

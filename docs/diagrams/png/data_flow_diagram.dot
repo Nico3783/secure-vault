@@ -1,0 +1,53 @@
+digraph DataFlowDiagram {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11];
+    edge [fontname="Helvetica", fontsize=9];
+    
+    labelloc="t";
+    label="SecureVault — Data Flow Diagram (DFD Level 1)";
+    fontsize=16;
+    fontcolor="#333333";
+    
+    // External Entity
+    user [label="User", shape=box, style="bold,filled", fillcolor="#e1d5e7", color="#9673a6", penwidth=2];
+    
+    // Processes
+    process1 [label="P1\nAuthenticate\nUser", shape=circle, style=filled, fillcolor="#f8cecc", color="#b85450", width=1.5, fixedsize=true];
+    process2 [label="P2\nEncrypt\nCredential", shape=circle, style=filled, fillcolor="#f8cecc", color="#b85450", width=1.5, fixedsize=true];
+    process3 [label="P3\nDecrypt\nCredential", shape=circle, style=filled, fillcolor="#f8cecc", color="#b85450", width=1.5, fixedsize=true];
+    process4 [label="P4\nGenerate\nPassword", shape=circle, style=filled, fillcolor="#f8cecc", color="#b85450", width=1.5, fixedsize=true];
+    process5 [label="P5\nHealth\nAudit", shape=circle, style=filled, fillcolor="#f8cecc", color="#b85450", width=1.5, fixedsize=true];
+    
+    // Data Stores
+    ds1 [label="D1\nvault.db\n(master_password,\ncredentials,\ncategories)", shape=rectangle, style="filled,bold", fillcolor="#fff2cc", color="#d6b656"];
+    ds2 [label="D2\nsettings.json\n(app_settings)", shape=rectangle, style="filled,bold", fillcolor="#fff2cc", color="#d6b656"];
+    
+    // Data Flows
+    user -> process1 [label="master password"];
+    process1 -> ds1 [label="verify hash\n(Argon2id)"];
+    ds1 -> process1 [label="stored hash\n+ salt"];
+    process1 -> user [label="auth result"];
+    
+    user -> process2 [label="title, username,\npassword, url, notes"];
+    process2 -> process1 [label="session valid?"];
+    process2 -> ds1 [label="encrypted blob\n(ciphertext)"];
+    process2 -> user [label="save success"];
+    
+    user -> process3 [label="credential id"];
+    process3 -> ds1 [label="read ciphertext"];
+    ds1 -> process3 [label="ciphertext blob"];
+    process3 -> user [label="decrypted\ncredential"];
+    
+    user -> process4 [label="length, options"];
+    process4 -> process2 [label="generated\npassword"];
+    process4 -> user [label="password"];
+    
+    user -> process5 [label="request audit"];
+    process5 -> ds1 [label="query all\ncredentials"];
+    ds1 -> process5 [label="all ciphertext"];
+    process5 -> user [label="health report"];
+    
+    process1 -> ds2 [label="load settings"];
+    ds2 -> process1 [label="config data"];
+}

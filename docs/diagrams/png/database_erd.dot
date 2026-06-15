@@ -1,0 +1,106 @@
+digraph DatabaseERD {
+    rankdir=TB;
+    fontname="Helvetica";
+    node [fontname="Helvetica", fontsize=11, shape=none];
+    edge [fontname="Helvetica", fontsize=9];
+    
+    labelloc="t";
+    label="SecureVault — Database Entity-Relationship Diagram";
+    fontsize=16;
+    fontcolor="#333333";
+    
+    // master_password table
+    subgraph cluster_mp {
+        label="master_password";
+        style="filled,bold";
+        fillcolor="#e1d5e7";
+        color="#9673a6";
+        fontcolor="#9673a6";
+        fontsize=13;
+        
+        mp [label=<
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" BGCOLOR="white">
+            <TR><TD><B>Column</B></TD><TD><B>Type</B></TD><TD><B>Constraints</B></TD></TR>
+            <TR><TD>id</TD><TD>TEXT</TD><TD>PRIMARY KEY</TD></TR>
+            <TR><TD>password_hash</TD><TD>TEXT</TD><TD>NOT NULL</TD></TR>
+            <TR><TD>salt</TD><TD>BLOB</TD><TD>NOT NULL</TD></TR>
+            <TR><TD>algorithm</TD><TD>TEXT</TD><TD>DEFAULT 'argon2id'</TD></TR>
+            <TR><TD>params_json</TD><TD>TEXT</TD><TD></TD></TR>
+            <TR><TD>created_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            <TR><TD>updated_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            </TABLE>
+        >, shape=plaintext];
+    }
+    
+    // categories table
+    subgraph cluster_cat {
+        label="categories";
+        style="filled,bold";
+        fillcolor="#d5e8d4";
+        color="#82b366";
+        fontcolor="#82b366";
+        fontsize=13;
+        
+        cat [label=<
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" BGCOLOR="white">
+            <TR><TD><B>Column</B></TD><TD><B>Type</B></TD><TD><B>Constraints</B></TD></TR>
+            <TR><TD>id</TD><TD>TEXT</TD><TD>PRIMARY KEY</TD></TR>
+            <TR><TD>name</TD><TD>TEXT</TD><TD>NOT NULL, UNIQUE</TD></TR>
+            <TR><TD>icon</TD><TD>TEXT</TD><TD></TD></TR>
+            <TR><TD>colour</TD><TD>TEXT</TD><TD></TD></TR>
+            <TR><TD>created_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            </TABLE>
+        >, shape=plaintext];
+    }
+    
+    // credentials table
+    subgraph cluster_cred {
+        label="credentials";
+        style="filled,bold";
+        fillcolor="#fff2cc";
+        color="#d6b656";
+        fontcolor="#d6b656";
+        fontsize=13;
+        
+        cred [label=<
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" BGCOLOR="white">
+            <TR><TD><B>Column</B></TD><TD><B>Type</B></TD><TD><B>Constraints</B></TD></TR>
+            <TR><TD>id</TD><TD>TEXT</TD><TD>PRIMARY KEY</TD></TR>
+            <TR><TD>category_id</TD><TD>TEXT</TD><TD>FK → categories.id</TD></TR>
+            <TR><TD>title</TD><TD>TEXT</TD><TD>NOT NULL</TD></TR>
+            <TR><TD>username</TD><TD>TEXT</TD><TD></TD></TR>
+            <TR><TD>password_encrypted</TD><TD>BLOB</TD><TD>NOT NULL</TD></TR>
+            <TR><TD>url</TD><TD>TEXT</TD><TD></TD></TR>
+            <TR><TD>notes_encrypted</TD><TD>BLOB</TD><TD></TD></TR>
+            <TR><TD>tags</TD><TD>TEXT</TD><TD>JSON array</TD></TR>
+            <TR><TD>is_favourite</TD><TD>INTEGER</TD><TD>DEFAULT 0</TD></TR>
+            <TR><TD>is_archived</TD><TD>INTEGER</TD><TD>DEFAULT 0</TD></TR>
+            <TR><TD>created_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            <TR><TD>updated_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            </TABLE>
+        >, shape=plaintext];
+    }
+    
+    // app_settings table
+    subgraph cluster_set {
+        label="app_settings";
+        style="filled,bold";
+        fillcolor="#f8cecc";
+        color="#b85450";
+        fontcolor="#b85450";
+        fontsize=13;
+        
+        set [label=<
+            <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" BGCOLOR="white">
+            <TR><TD><B>Column</B></TD><TD><B>Type</B></TD><TD><B>Constraints</B></TD></TR>
+            <TR><TD>id</TD><TD>TEXT</TD><TD>PRIMARY KEY</TD></TR>
+            <TR><TD>settings_json</TD><TD>TEXT</TD><TD>NOT NULL</TD></TR>
+            <TR><TD>created_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            <TR><TD>updated_at</TD><TD>TEXT</TD><TD>DEFAULT CURRENT_TIMESTAMP</TD></TR>
+            </TABLE>
+        >, shape=plaintext];
+    }
+    
+    // Relationships
+    cred -> cat [label="category_id\n(FK)", arrowhead=crow, arrowtail=odiamond, dir=both, color="#82b366", style=bold];
+}
